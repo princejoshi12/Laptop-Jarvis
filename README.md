@@ -1,6 +1,7 @@
 # Laptop-Jarvis
 
 Fully agentic system for your computer: a local, always-on assistant for your Mac.
+
 Jarvis is a small Python daemon that watches what you do on your laptop, remembers what matters,
 nudges you, and lets you talk to it. Everything is stored locally in `~/.jarvis/jarvis.db`
 (SQLite) and mirrored to `~/.jarvis/memory.md`. Only text summaries go to the LLM (Claude).
