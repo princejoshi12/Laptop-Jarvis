@@ -1,0 +1,51 @@
+# Jarvis configuration. Paths may use ~.
+data_dir: ~/.jarvis            # SQLite db, transcripts, logs, markdown memory
+user_name: Prince
+
+llm:
+  model: claude-opus-5-5       # used for everything; change to claude-sonnet-5-5 / claude-haiku-5-5 to cut cost
+  effort: medium               # low | medium | high
+  max_tokens: 4000
+
+tracking:
+  enabled: true
+  poll_seconds: 15             # how often to sample the frontmost app / Chrome tab
+  idle_after_seconds: 300      # no input for this long = idle (ends the current activity block)
+  ignore_apps: ["loginwindow", "ScreenSaverEngine"]
+
+chrome_ai:
+  enabled: true
+  # Chrome tabs whose URL matches one of these are treated as AI conversations.
+  ai_hosts: ["claude.ai", "chatgpt.com", "chat.openai.com", "gemini.google.com", "perplexity.ai", "copilot.microsoft.com", "grok.com"]
+  # Reading the page text needs Chrome > View > Developer > "Allow JavaScript from Apple Events".
+  read_page_text: true
+  analyze_every_minutes: 20
+
+audio:
+  enabled: false               # OPT-IN. Set true to transcribe the microphone locally with whisper.cpp.
+  chunk_seconds: 60
+  whisper_model: ~/.jarvis/models/ggml-base.en.bin
+  device: ":0"                 # ffmpeg avfoundation audio device index; `ffmpeg -f avfoundation -list_devices true -i ""`
+  min_words: 8                 # skip chunks shorter than this (silence / noise)
+  keep_audio: false            # delete wav files after transcription
+
+memory:
+  extract_every_minutes: 10    # batch transcripts + browsing into memory extraction
+  markdown_export: ~/.jarvis/memory.md
+
+reminders:
+  evening_check_time: "21:00"  # "did you write tomorrow's tasks?"
+  morning_brief_time: "08:30"
+  # Where you keep daily notes. {date} is replaced with tomorrow's date (YYYY-MM-DD).
+  notes_glob: "~/Documents/Notes/{date}*.md"
+  notes_app: obsidian          # obsidian | apple_notes | file
+  speak: false                 # also read reminders aloud with `say`
+
+quiz:
+  enabled: true
+  times: ["12:30", "18:30"]
+  questions_per_session: 2
+
+wake:
+  # Wake time = first user activity after 04:00 each day (from pmset log + first tracked event).
+  earliest_hour: 4

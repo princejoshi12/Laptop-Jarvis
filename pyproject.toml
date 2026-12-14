@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Local, always-on personal assistant daemon for macOS"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=1.0",
+    "pyyaml>=6",
+    "python-dotenv>=1",
+]
+
+[project.scripts]
+jarvis = "jarvis.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jarvis*"]
